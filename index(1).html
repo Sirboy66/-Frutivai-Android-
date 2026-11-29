@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#21134f">
+<meta name="description" content="Frutivai — fruit-powered creativity">
+<title>Frutivai</title>
+<style>
+:root{color-scheme:dark;--panel:#211a40;--purple:#9564ff;--blue:#48baff;--green:#72e7a7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#392477,transparent 42%),#100c25;color:#fff;font:16px system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:22px 18px 44px}header,.brand,.section-title,footer{display:flex;align-items:center;justify-content:space-between}
+.brand{justify-content:flex-start;gap:12px}.logo{font-size:40px}.brand h1{margin:0;font-size:24px}.brand small,.eyebrow,.section-title span{color:#b8a9e8;font-size:10px;letter-spacing:1.5px}
+button{cursor:pointer;font:inherit}.ghost{background:#ffffff12;color:white;border:1px solid #ffffff30;border-radius:12px;padding:10px 13px}
+.hero{margin:28px 0;padding:28px;border-radius:25px;background:linear-gradient(130deg,#542db4,#176c9c 65%,#167d62);box-shadow:0 16px 40px #0005}
+.hero h2{font-size:clamp(38px,9vw,56px);line-height:1.02;margin:12px 0}.hero h2 span{color:#a1ffcb}.hero p{color:#e6dcff}
+.status{display:inline-block;background:#071d2555;padding:8px 12px;border-radius:20px;font-size:12px}
+section{margin-top:25px}.section-title h3{margin:0 0 13px;font-size:19px}
+.servers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.server{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 10px;background:var(--panel);border:1px solid #ffffff22;border-radius:17px;color:white;text-align:left}
+.server b{font-size:30px}.server small{color:#b9b0d1;font-size:11px}.server.selected{border:2px solid var(--green);background:#263455}
+.chat{background:var(--panel);border:1px solid #ffffff22;border-radius:20px;padding:16px}.messages{min-height:115px;max-height:260px;overflow:auto;display:flex;flex-direction:column;gap:9px}
+.bubble{max-width:90%;padding:11px 14px;border-radius:15px;margin:0;line-height:1.4;overflow-wrap:anywhere}.bot{background:#ffffff15;align-self:flex-start}.user{background:#5737a6;align-self:flex-end}
+#chatForm{display:flex;gap:8px;margin-top:14px}input{min-width:0;flex:1;background:#100c25;border:1px solid #ffffff30;color:white;border-radius:12px;padding:13px;font:inherit}
+#chatForm button,.primary{border:0;border-radius:12px;background:linear-gradient(120deg,var(--purple),#247bc2);color:white;padding:0 18px;font-size:20px}
+.hint{font-size:11px;color:#aaa0c5}footer{margin-top:28px;color:#c7bde2;font-size:12px}footer span{color:#9589b5}
+dialog{background:#21183e;color:white;border:1px solid #ffffff40;border-radius:20px;width:min(90%,380px)}dialog::backdrop{background:#080514bb}.profile{display:grid;gap:15px}.profile label{display:grid;gap:8px}.profile button{padding:12px;border-radius:12px}
+@media(max-width:370px){.servers{gap:6px}.server{padding:10px 7px}.server strong{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><span class="logo">🍓</span><div><h1>Frutivai</h1><small>FRUIT-POWERED AI</small></div></div><button id="profileBtn" class="ghost">👤 Profile</button></header>
+<section class="hero"><p class="eyebrow">WELCOME TO THE ORCHARD</p><h2>Your next idea<br><span>starts fresh.</span></h2><p>Choose a fruit server and start chatting.</p><div class="status">● Frutivai demo is ready</div></section>
+<section><div class="section-title"><h3>Fruit servers</h3><span>VERSION 1.0.0</span></div><div class="servers">
+<button class="server selected" data-server="Strawberry"><b>🍓</b><strong>Strawberry</strong><small>Creative helper</small></button>
+<button class="server" data-server="Blueberry"><b>🫐</b><strong>Blueberry</strong><small>Study buddy</small></button>
+<button class="server" data-server="Lime"><b>🍋</b><strong>Lime</strong><small>Idea generator</small></button>
+</div></section>
+<section class="chat"><div class="section-title"><h3 id="chatTitle">🍓 Strawberry chat</h3><span>DEMO CHAT</span></div><div id="messages" class="messages"><p class="bubble bot">Hey! I'm Strawberry. What would you like to create today? 🍓</p></div><form id="chatForm"><input id="messageInput" placeholder="Message your fruit server…" autocomplete="off" aria-label="Message"><button aria-label="Send">➤</button></form><p class="hint">This is a website preview. Chat replies are scripted demos; no live AI service or online accounts are connected yet.</p></section>
+<footer>🍇 Frutivai <span>Made for bright ideas</span></footer>
+</main>
+<dialog id="profileDialog"><form method="dialog" class="profile"><h3>Your profile</h3><label>Display name<input id="displayName" maxlength="24" placeholder="Fruit fan"></label><button class="primary" id="saveProfile" value="save">Save profile</button><button class="ghost" value="cancel">Close</button></form></dialog>
+<script>
+const messages=document.querySelector("#messages");let active="Strawberry";
+const replies={Strawberry:"Let's make something colorful! Tell me your idea. 🍓",Blueberry:"I'm ready to help you learn. What's the topic? 🫐",Lime:"Fresh idea incoming! What are we planning? 🍋"};
+function add(t,k){const p=document.createElement("p");p.className="bubble "+k;p.textContent=t;messages.append(p);messages.scrollTop=messages.scrollHeight}
+document.querySelectorAll(".server").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".server").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");active=b.dataset.server;document.querySelector("#chatTitle").textContent=({Strawberry:"🍓",Blueberry:"🫐",Lime:"🍋"}[active])+" "+active+" chat";messages.replaceChildren();add(replies[active],"bot")}));
+document.querySelector("#chatForm").addEventListener("submit",e=>{e.preventDefault();const i=document.querySelector("#messageInput"),v=i.value.trim();if(!v)return;add(v,"user");i.value="";setTimeout(()=>add(replies[active],"bot"),250)});
+const d=document.querySelector("#profileDialog"),n=document.querySelector("#displayName");
+document.querySelector("#profileBtn").addEventListener("click",()=>{n.value=localStorage.getItem("frutivai-name")||"";d.showModal()});
+document.querySelector("#saveProfile").addEventListener("click",()=>{localStorage.setItem("frutivai-name",n.value.trim());document.querySelector("#profileBtn").textContent="👤 "+(n.value.trim()||"Profile")});
+</script>
+</body></html>
