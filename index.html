@@ -9,3 +9,77 @@
 let server='Strawberry',displayName=localStorage.getItem('frutivai-name')||'Friend';const $=id=>document.getElementById(id);$('name').value=displayName;document.querySelectorAll('.server').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.server').forEach(x=>x.classList.remove('active'));b.classList.add('active');server=b.dataset.server;$('serverLabel').textContent='· '+server;add(server,'You switched to the '+server+' server. Hello!');}));$('save').addEventListener('click',()=>{displayName=$('name').value.trim()||'Friend';localStorage.setItem('frutivai-name',displayName);$('name').value=displayName;$('saved').textContent='Name saved on this device.';});function add(who,msg){const p=document.createElement('p');p.className='msg';const s=document.createElement('span');s.className='who';s.textContent=who==='You'?displayName:({Strawberry:'🍓 Strawberry',Blueberry:'🫐 Blueberry',Lime:'🍋‍🟩 Lime'}[who]||who);p.append(s,document.createElement('br'),document.createTextNode(msg));$('chat').append(p);$('chat').scrollTop=$('chat').scrollHeight;}$('form').addEventListener('submit',e=>{e.preventDefault();const value=$('message').value.trim();if(!value)return;add('You',value);$('message').value='';const replies={Strawberry:'That sounds sweet! Tell me more.',Blueberry:'Interesting idea! Let’s think it through together.',Lime:'Ooh, exciting! What’s the next move?'};add(server,replies[server]);});
 </script></body></html>
                                                                                                                                                                                               
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17152f">
+<title>Frutivai — All in One</title>
+<style>
+:root{color-scheme:dark;--bg:#101025;--panel:#1c1b3b;--line:#ffffff20;--muted:#bcb9d6;--purple:#9b72f2;--blue:#38bdf8;--green:#4ade80}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 8% 0%,#3a205d 0,transparent 34%),radial-gradient(circle at 100% 20%,#103d5b 0,transparent 32%),var(--bg);color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#111126ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.bar{max-width:1050px;margin:auto;padding:12px 16px;display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:25px;background:linear-gradient(135deg,var(--purple),var(--blue),var(--green))}h1{font-size:22px;margin:0}.sub{font-size:12px;color:var(--muted)}nav{display:flex;gap:6px;margin-left:auto;overflow:auto}nav button,.btn{border:1px solid var(--line);background:#ffffff0c;color:white;border-radius:12px;padding:10px 13px;font:inherit;cursor:pointer;white-space:nowrap}nav button.active,.primary{background:linear-gradient(100deg,#8055d9,#247eaf);border-color:transparent;font-weight:700}
+main{max-width:1050px;margin:auto;padding:22px 16px 55px}.view{display:none}.view.active{display:block}.hero{padding:25px 0}.hero h2{font-size:clamp(30px,6vw,52px);line-height:1.05;margin:0 0 12px}.grad{background:linear-gradient(90deg,#c6a8ff,#64caff,#79efa4);background-clip:text;color:transparent}.muted{color:var(--muted);line-height:1.55}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.panel{background:#1c1b3be8;border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 15px 45px #0002}.panel h3{margin:0 0 10px}.server{width:100%;text-align:left;display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:#ffffff09;color:white;border-radius:15px;padding:14px;margin:8px 0;cursor:pointer}.server.active{outline:2px solid var(--blue);background:#5b4a923d}.fruit{font-size:28px}.tiny{font-size:12px;color:var(--muted)}input,textarea,select{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:#101025;color:white;font:inherit;margin:5px 0 10px}textarea{min-height:90px;resize:vertical}.actions{display:flex;gap:8px;flex-wrap:wrap}.chat{height:300px;overflow:auto;background:#101025;border-radius:14px;padding:14px;margin:12px 0}.msg{padding:9px 11px;border-radius:12px;background:#ffffff0b;margin:8px 0;line-height:1.45;overflow-wrap:anywhere}.msg b{display:block;font-size:11px;color:#bba6ff;margin-bottom:3px}.row{display:flex;gap:8px}.row input{flex:1;min-width:0}.status{font-size:13px;color:#f8d98a}.feature{font-size:25px}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 9px;color:var(--muted);font-size:11px}.callbox{text-align:center;padding:28px 12px}.callbox .big{font-size:54px}.notice{border-left:3px solid #f3c969;padding:10px 12px;background:#ffffff08;color:#ddd6b5;font-size:13px;line-height:1.5}footer{text-align:center;color:#8f8ba9;font-size:12px;padding-top:20px}
+@media(max-width:650px){.bar{flex-wrap:wrap}nav{width:100%;margin:0}nav button{flex:1;padding:9px 7px;font-size:12px}.row{flex-wrap:wrap}.row input{flex-basis:100%}}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="logo">🍓</div><div><h1>Frutivai</h1><div class="sub">Fruit-powered AI world</div></div><nav>
+<button class="active" data-view="home">Home</button><button data-view="chat">AI Chat</button><button data-view="profile">Profile</button><button data-view="calls">Calls</button><button data-view="install">Install</button>
+</nav></div></header>
+<main>
+<section id="home" class="view active">
+<div class="hero"><span class="pill">ALL-IN-ONE STARTER · v1.1</span><h2>One world.<br><span class="grad">Many fruit friends.</span></h2><p class="muted">Choose a fruit server, chat, set up your local profile, and explore the call and Android install areas.</p></div>
+<div class="grid">
+<div class="panel"><div class="feature">🍓</div><h3>Fruit servers</h3><p class="muted">Strawberry, Blueberry, and Lime personalities.</p><button class="btn primary" data-go="chat">Open chat</button></div>
+<div class="panel"><div class="feature">👤</div><h3>Profile</h3><p class="muted">Set the display name shown in this demo.</p><button class="btn" data-go="profile">Set up profile</button></div>
+<div class="panel"><div class="feature">📞</div><h3>Voice & video</h3><p class="muted">Call screen prototype and connection requirements.</p><button class="btn" data-go="calls">Open calls</button></div>
+<div class="panel"><div class="feature">📱</div><h3>Android app</h3><p class="muted">Install this website shortcut or package it as an APK later.</p><button class="btn" data-go="install">Install options</button></div>
+</div>
+<div class="panel"><h3>Choose your server</h3><div class="grid" id="serverChoices">
+<button class="server active" data-server="Strawberry"><span class="fruit">🍓</span><span><b>Strawberry</b><br><span class="tiny">Friendly & cheerful</span></span></button>
+<button class="server" data-server="Blueberry"><span class="fruit">🫐</span><span><b>Blueberry</b><br><span class="tiny">Curious & clever</span></span></button>
+<button class="server" data-server="Lime"><span class="fruit">🍋‍🟩</span><span><b>Lime</b><br><span class="tiny">Bold & energetic</span></span></button>
+</div><p class="tiny" id="chosen">Current server: Strawberry</p></div>
+</section>
+<section id="chat" class="view">
+<div class="hero"><h2><span class="grad">Fruit server chat</span></h2><p class="muted">Switch servers and send a message. Replies in this starter are sample responses, not live AI.</p></div>
+<div class="panel"><div class="actions"><button class="btn primary serverpick" data-server="Strawberry">🍓 Strawberry</button><button class="btn serverpick" data-server="Blueberry">🫐 Blueberry</button><button class="btn serverpick" data-server="Lime">🍋‍🟩 Lime</button></div><div class="chat" id="messages" aria-live="polite"><div class="msg"><b>🍓 Strawberry</b>Hey! Welcome to Frutivai. What are you thinking about?</div></div><form id="chatForm" class="row"><input id="chatInput" placeholder="Write a message…" maxlength="500" required><button class="btn primary" type="submit">Send</button></form><div class="tiny">Demo only. Live AI requires a secure backend and an AI provider API key. Never put secret API keys in this HTML file.</div></div>
+</section>
+<section id="profile" class="view">
+<div class="hero"><h2>Your <span class="grad">profile</span></h2><p class="muted">This demo saves only a display name in this browser on this device.</p></div>
+<div class="panel"><h3>Display name</h3><input id="displayName" maxlength="30" placeholder="Enter a display name"><div class="actions"><button class="btn primary" id="saveProfile">Save profile</button><button class="btn" id="clearProfile">Clear</button></div><p class="tiny" id="profileStatus" aria-live="polite"></p></div>
+<div class="notice">Real accounts, passwords, cross-device profiles, and account recovery are not connected. Those require a secure authentication service and a backend.</div>
+</section>
+<section id="calls" class="view">
+<div class="hero"><h2>Voice & <span class="grad">video calls</span></h2><p class="muted">A call-screen preview for the Frutivai experience.</p></div>
+<div class="panel callbox"><div class="big">🍓</div><h3>Frutivai call room</h3><p class="muted">Your call controls are a preview only.</p><div class="actions" style="justify-content:center"><button class="btn primary" id="voiceBtn">Start voice preview</button><button class="btn" id="videoBtn">Start video preview</button><button class="btn" id="endBtn">End call</button></div><p id="callStatus" class="status" aria-live="polite">Not connected</p></div>
+<div class="notice">Real person-to-person voice/video calls need camera/microphone permissions, WebRTC signaling, and a secure server (plus STUN/TURN configuration). These controls do not place real calls yet.</div>
+</section>
+<section id="install" class="view">
+<div class="hero"><h2>Take Frutivai <span class="grad">with you</span></h2><p class="muted">Use the website on Android now, or package it as a native Android app after backend features are connected.</p></div>
+<div class="panel"><h3>Option 1 — Add to your Android home screen</h3><ol class="muted"><li>Open the Frutivai website in Chrome.</li><li>Tap Chrome's three-dot menu.</li><li>Choose <b>Add to Home screen</b> or <b>Install app</b>, if shown.</li><li>Confirm the shortcut.</li></ol></div>
+<div class="panel"><h3>Option 2 — Build an APK</h3><p class="muted">The current GitHub Pages site is a website, not an APK. To create a real APK, the project needs an Android wrapper (such as Capacitor), Android build tools, and a signing key. This single HTML file cannot compile itself into an APK.</p><span class="pill">APK not built yet</span></div>
+<div class="panel"><h3>What is included right now?</h3><ul class="muted"><li>Responsive Frutivai interface</li><li>Three selectable fruit servers</li><li>Sample chat replies</li><li>Local display-name profile</li><li>Voice/video call screen prototype</li><li>Android install instructions</li></ul></div>
+</section>
+<footer>Frutivai · All-in-one starter · Demo features are clearly marked</footer>
+</main>
+<script>
+let currentServer='Strawberry';
+const $=id=>document.getElementById(id);
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));window.scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.go)));
+function setServer(name){currentServer=name;$('chosen').textContent='Current server: '+name;document.querySelectorAll('[data-server]').forEach(b=>b.classList.toggle('active',b.dataset.server===name));}
+document.querySelectorAll('[data-server]').forEach(b=>b.addEventListener('click',()=>setServer(b.dataset.server)));
+function addMessage(who,msg){let el=document.createElement('div');el.className='msg';let b=document.createElement('b');b.textContent=who;el.append(b,document.createTextNode(msg));$('messages').append(el);$('messages').scrollTop=$('messages').scrollHeight}
+$('chatForm').addEventListener('submit',e=>{e.preventDefault();let v=$('chatInput').value.trim();if(!v)return;addMessage('You · '+(localStorage.getItem('frutivai-display-name')||'Guest'),v);$('chatInput').value='';let reply={Strawberry:'That sounds sweet! Tell me a little more.',Blueberry:'Interesting question. Let’s explore the idea together.',Lime:'Big energy! What would you like to try next?'}[currentServer];addMessage(currentServer,reply)});
+$('displayName').value=localStorage.getItem('frutivai-display-name')||'';
+$('saveProfile').addEventListener('click',()=>{let n=$('displayName').value.trim();if(!n){$('profileStatus').textContent='Please enter a display name.';return}localStorage.setItem('frutivai-display-name',n);$('profileStatus').textContent='Saved on this device as '+n+'.'});
+$('clearProfile').addEventListener('click',()=>{localStorage.removeItem('frutivai-display-name');$('displayName').value='';$('profileStatus').textContent='Local display name cleared.'});
+$('voiceBtn').addEventListener('click',()=>{$('callStatus').textContent='Voice call preview started — no one is connected.'});
+$('videoBtn').addEventListener('click',()=>{$('callStatus').textContent='Video call preview started — no camera stream or remote caller is connected.'});
+$('endBtn').addEventListener('click',()=>{$('callStatus').textContent='Preview ended.'});
+</script>
+</body></html>
